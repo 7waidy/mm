@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animated Lily Bouquet</title>
+
+<style>
+    body {
+        background: #111827;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-weight: 300;
+        font-size: 28px;
+        color: #fdfdfd;
+    }
+
+    .bouquet {
+        position: relative;
+        width: 330px;
+        height: 420px;
+    }
+
+    .lily {
+        position: absolute;
+        width: 160px;
+        opacity: 0;
+        transform: scale(0.7) rotate(0deg);
+        transition: opacity 1.2s ease, transform 1.2s ease;
+        filter: drop-shadow(0px 3px 6px rgba(0,0,0,0.4));
+    }
+
+    /* Positioning */
+    .l1 { top: 40px; left: 60px; transform: rotate(-12deg) scale(0.7); }
+    .l2 { top: 80px; left: 140px; transform: rotate(14deg) scale(0.7); }
+    .l3 { top: 120px; left: 10px; transform: rotate(4deg) scale(0.7); }
+    .l4 { top: 150px; left: 90px; transform: rotate(-6deg) scale(0.7); }
+    .l5 { top: 200px; left: 155px; transform: rotate(9deg) scale(0.7); }
+
+    .visible {
+        opacity: 1 !important;
+        transform: scale(1) rotate(0deg) !important;
+    }
+
+    button {
+        margin-top: 30px;
+        padding: 12px 28px;
+        font-size: 16px;
+        border: none;
+        border-radius: 6px;
+        background: #6366f1;
+        color: white;
+        cursor: pointer;
+        transition: background .3s;
+    }
+    button:hover {
+        background: #4f46e5;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>Lily Bouquet</h1>
+
+<div class="bouquet">
+    <img class="lily l1" src="https://i.imgur.com/H8JdYVC.png">
+    <img class="lily l2" src="https://i.imgur.com/H8JdYVC.png">
+    <img class="lily l3" src="https://i.imgur.com/H8JdYVC.png">
+    <img class="lily l4" src="https://i.imgur.com/H8JdYVC.png">
+    <img class="lily l5" src="https://i.imgur.com/H8JdYVC.png">
+</div>
+
+<button onclick="showLilies()">Show Lilies</button>
+
+<script>
+function showLilies() {
+    const lilies = document.querySelectorAll('.lily');
+    lilies.forEach((lily, i) => {
+        setTimeout(() => lily.classList.add('visible'), i * 350);
+    });
+}
+</script>
+
+</body>
+</html>
